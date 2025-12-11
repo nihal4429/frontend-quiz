@@ -65,10 +65,15 @@ export function Quiz() {
   const isLast = currentIndex === totalQuestions - 1;
 
   const scorePercentage = useMemo(() => {
-    const correct = answers.reduce((acc, answer, index) => {
-      if (answer === null) return acc;
-      return answer === QUESTIONS[index].correctIndex ? acc + 1 : acc;
-    }, 0);
+   const correct = answers.reduce<number>((acc, answer, index) => {
+  if (answer === null) return acc;
+
+  const question = QUESTIONS[index];
+  if (!question) return acc;
+
+  return answer === question.correctIndex ? acc + 1 : acc;
+}, 0);
+
 
     return Math.round((correct / totalQuestions) * 100);
   }, [answers, totalQuestions]);
