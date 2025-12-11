@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply font-sans bg-gradient-to-br from-quiz-sky-deep via-[#cfe7ff] to-quiz-sky-light text-slate-900 antialiased;
+}
